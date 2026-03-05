@@ -1,0 +1,32 @@
+import { List, ListItem, Typography, Divider } from "@mui/material"
+import { FilterRadioGroup } from "components/inputs/FilterFields"
+
+/**
+ * List all customer in data grid
+ */
+export const CustomerListFilter = ({ filters = [], setFilters }) => {
+
+    const handleChange = (name, data) => {
+        const others = filters.filter((item) => item.field != name)
+        setFilters(others.concat(data))
+    }
+
+    const status = [
+        { value: 'active', text: 'Active' },
+        { value: 'inactive', text: 'Inactive' },
+    ]
+
+    return (
+        <List>
+            <ListItem>
+                <Typography variant="h5">Filter Customers</Typography>
+            </ListItem>
+            
+            <Divider flexItem />
+            <ListItem>
+                <FilterRadioGroup name="status" data={status} label="Status" filters={filters} onChange={handleChange} />
+            </ListItem>
+        </List>
+    )
+}
+

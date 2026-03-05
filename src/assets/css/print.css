@@ -1,0 +1,380 @@
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: #000;
+    background: #fff;
+}
+
+/* ============================================================
+   PRINT MEDIA — hide everything except print content
+   ============================================================ */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .print-root,
+    .print-root * {
+        visibility: visible;
+    }
+
+    .print-root {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .no-break {
+        page-break-inside: avoid;
+    }
+
+    .page-break {
+        page-break-after: always;
+    }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.center  { text-align: center; }
+.right   { text-align: right; }
+.left    { text-align: left; }
+.bold    { font-weight: 700; }
+.small   { font-size: 10px; }
+.large   { font-size: 14px; }
+.mt      { margin-top: 8px; }
+.mb      { margin-bottom: 8px; }
+.italic  { font-style: italic; }
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.section {
+    margin-bottom: 6px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 6px 0;
+}
+
+hr.double-line {
+    border-top: 2px solid #000;
+}
+
+hr.dashed {
+    border-top: 1px dashed #aaa;
+}
+
+/* ============================================================
+   THERMAL — SHARED
+   ============================================================ */
+.thermal-invoice {
+    background: #fff;
+    color: #000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    padding: 8px;
+    margin: 0 auto;
+}
+
+/* ── 58mm ── */
+.thermal-58 {
+    width: 58mm;
+    max-width: 58mm;
+    min-height: 80mm;
+}
+
+/* ── 80mm ── */
+.thermal-80 {
+    width: 80mm;
+    max-width: 80mm;
+    min-height: 100mm;
+}
+
+@media print {
+    .thermal-58 {
+        width: 58mm !important;
+        max-width: 58mm !important;
+    }
+
+    .thermal-80 {
+        width: 80mm !important;
+        max-width: 80mm !important;
+    }
+}
+
+/* ── Thermal Items Table ── */
+.thermal-invoice .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    border-top: 1px solid #000;
+}
+
+.thermal-invoice .items-table th {
+    border-bottom: 1px solid #000;
+    padding: 3px 2px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.thermal-invoice .items-table td {
+    padding: 3px 2px;
+    vertical-align: top;
+    text-align: left;
+}
+
+.thermal-invoice .items-table td.right,
+.thermal-invoice .items-table th.right {
+    text-align: right;
+}
+
+.thermal-invoice .item-main td {
+    font-size: 10px;
+}
+
+/* ── Thermal Page size for printing ── */
+@media print {
+    .thermal {
+        padding: 4px !important;
+    }
+
+    .thermal-58 {
+        page: thermal58;
+    }
+
+    .thermal-80 {
+        page: thermal80;
+    }
+}
+
+@page thermal58 {
+    size: 58mm auto;
+    margin: 2mm;
+}
+
+@page thermal80 {
+    size: 80mm auto;
+    margin: 4mm;
+}
+
+/* ============================================================
+   A4 LAYOUT
+   ============================================================ */
+.a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 15mm;
+    background: #fff;
+    color: #000;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+@media print {
+    .a4-page {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        padding: 15mm !important;
+        margin: 0 !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+}
+
+/* ── A4 Header ── */
+.a4-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.a4-header .brand h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #1677ff;
+}
+
+.a4-header .brand p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.a4-header .invoice-meta {
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.a4-header .invoice-meta h2 {
+    font-size: 20px;
+    color: #1677ff;
+    margin: 0 0 8px;
+}
+
+/* ── A4 Bill To ── */
+.bill-to {
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.bill-to h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #666;
+    letter-spacing: 0.5px;
+    margin: 0 0 6px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+}
+
+.bill-to p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* ── A4 Items Table ── */
+.a4-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.a4-items-table thead tr {
+    background-color: #1677ff;
+    color: #fff;
+}
+
+.a4-items-table th {
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.a4-items-table th.right,
+.a4-items-table td.right {
+    text-align: right;
+}
+
+.a4-items-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+.a4-items-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.a4-items-table td {
+    padding: 8px 10px;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+/* ── A4 Totals ── */
+.a4-totals {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 13px;
+    min-width: 280px;
+}
+
+.totals-row.grand {
+    font-weight: 700;
+    font-size: 15px;
+    border-top: 2px solid #000;
+    padding-top: 8px;
+    margin-top: 4px;
+}
+
+/* ── A4 Notes ── */
+.a4-notes {
+    padding: 10px 12px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border-left: 3px solid #1677ff;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+/* ── A4 Footer ── */
+.a4-footer {
+    border-top: 1px solid #ddd;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #888;
+    margin-top: 32px;
+}
+
+/* ── Status Badge ── */
+.status-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.status-pending    { background: #fff1b8; color: #d48806; }
+.status-processing { background: #e6f7ff; color: #096dd9; }
+.status-confirmed  { background: #f6ffed; color: #389e0d; }
+.status-delivered  { background: #e2ffc8; color: #237804; }
+.status-cancelled  { background: #fff2f0; color: #cf1322; }
+
+/* ============================================================
+   SCREEN PREVIEW (inside Dialog)
+   ============================================================ */
+@media screen {
+    .thermal-invoice {
+        border: 1px dashed #ccc;
+        min-height: 200px;
+    }
+
+    .a4-page {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        min-height: 400px;
+    }
+}

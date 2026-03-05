@@ -1,0 +1,9 @@
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.MuiAutocomplete-popper {z-index: 1320 !important;}
+.custom-datepicker { padding: 12px;border-radius: 4px;border: 1px solid #d1cfcf; }
+.custom-datepicker:focus-visible { outline: none; }
+.layout_container { max-width: clamp(540px, 90%, 1250px);margin: 0 auto;padding-right: calc(1.5rem * .5);padding-left: calc(1.5rem * .5); }
+main.MuiBox-root { overflow: auto; padding-left: 10px; padding-right: 10px; }
